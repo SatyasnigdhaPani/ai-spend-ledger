@@ -1,0 +1,17 @@
+[project]
+name = "ai-spend-ledger"
+version = "0.1.0"
+description = "Explains why tagged LLM usage does not add up to the provider invoice"
+requires-python = ">=3.11"
+dependencies = ["fastapi", "uvicorn", "pydantic", "httpx", "duckdb"]
+
+[project.optional-dependencies]
+servers = ["psycopg[binary]", "clickhouse-connect"]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.setuptools]
+packages = ["ledger", "ledger.connectors"]

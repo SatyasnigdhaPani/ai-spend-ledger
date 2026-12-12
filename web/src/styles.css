@@ -1,0 +1,45 @@
+:root {
+  color-scheme: light;
+  --page: #f5f6f8; --surface: #ffffff; --text: #191919; --muted: #666666; --grid: #e4e6ea;
+  --hover: rgba(0, 0, 0, 0.05);
+  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600;
+  --series-none: #9aa0a8; --over: #257de0; --under: #ec4647;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #111111; --surface: #191919; --text: #efefef; --muted: #9c9c9c; --grid: #303236;
+    --hover: rgba(255, 255, 255, 0.07);
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05;
+    --series-none: #6d727a; --over: #338ced; --under: #eb6263;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: 15px/1.5 system-ui, sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 48px; display: grid; gap: 16px; }
+header { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: end; }
+h1 { margin: 0; font-size: 26px; }
+h2 { margin: 0 0 4px; font-size: 17px; }
+p { margin: 4px 0 12px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.controls { display: flex; gap: 10px; align-items: center; }
+select, .button {
+  font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--grid);
+  border-radius: 8px; padding: 6px 12px; text-decoration: none; cursor: pointer;
+}
+.button:disabled { cursor: progress; opacity: 0.7; }
+.banner { margin: 0; padding: 8px 12px; border: 1px dashed var(--muted); border-radius: 8px; }
+.card { background: var(--surface); border: 1px solid var(--grid); border-radius: 12px; padding: 16px; min-width: 0; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.tile { display: grid; gap: 2px; }
+.tile strong { font-size: 28px; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); }
+th { font-weight: 600; color: var(--muted); font-size: 13px; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; }
+.tag { font-size: 12px; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--grid); white-space: nowrap; }
+.tag.estimated, .tag.risk { border-color: var(--series-4); }
+.tag.over { border-color: var(--under); }

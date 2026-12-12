@@ -1,0 +1,19 @@
+services:
+  app:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      DATABASE_URL: postgresql://ledger:ledger@postgres:5432/ledger
+      CLICKHOUSE_URL: clickhouse://ledger:ledger@clickhouse:8123/ledger
+      LEDGER_WRITE_TOKEN: ${LEDGER_WRITE_TOKEN:-local-dev-token}
+    depends_on:
+      postgres: {condition: service_healthy}
+      clickhouse: {condition: service_healthy}
+  postgres:
+    image: postgres:18-alpine
+    environment: {POSTGRES_USER: ledger, POSTGRES_PASSWORD: ledger, POSTGRES_DB: ledger}
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U ledger"], interval: 3s, retries: 20}
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    environment: {CLICKHOUSE_USER: ledger, CLICKHOUSE_PASSWORD: ledger, CLICKHOUSE_DB: ledger}
+    healthcheck: {test: ["CMD", "clickhouse-client", "--user", "ledger", "--password", "ledger", "-q", "SELECT 1"], interval: 3s, retries: 30}

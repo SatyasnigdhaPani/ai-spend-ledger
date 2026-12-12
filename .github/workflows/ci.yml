@@ -1,0 +1,32 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -e ".[dev,servers]" httpx
+      - run: pytest -q
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: {node-version: "24"}
+      - run: npm ci && npm run build
+        working-directory: web
+  servers:  # the same app against real PostgreSQL and ClickHouse
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker compose up -d --build --wait
+      - run: |
+          for i in $(seq 1 60); do curl -sf localhost:8000/api/months && break; sleep 2; done
+          curl -sf localhost:8000/api/months | grep -q '"ClickHouse","PostgreSQL"'
+          curl -sf "localhost:8000/api/summary?month=2026-11" | grep -q '"gap_usd"'
+          curl -sf -X PUT localhost:8000/api/budgets/Data -H 'X-Ledger-Token: local-dev-token' \
+            -H 'Content-Type: application/json' -d '{"monthly_usd": 120}'
+      - if: failure()
+        run: docker compose logs
